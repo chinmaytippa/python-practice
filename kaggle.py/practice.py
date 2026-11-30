@@ -1,0 +1,2 @@
+mystery = print()
+print(mystery)
