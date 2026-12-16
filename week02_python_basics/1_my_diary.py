@@ -1,0 +1,5 @@
+file=open("my_diary.txt","w")
+file.write("Name: Chinmay")
+file.write("\ncollege: Aditya")
+file.write("\nAim: To Become An Computer Vision Engineer")
+file.close()
