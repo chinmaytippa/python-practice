@@ -3,8 +3,8 @@
 # - Reads the file.
 # - Displays the saved patient details.
 import json
-name=input("Enter you Name: ")
-age=int(input("Enter your Name: "))
+name=input("Enter Patient Name: ")
+age=int(input("Enter Patient Name: "))
 patient={
     "Name":name,
     "Age":age
@@ -15,7 +15,7 @@ print("\nData is saved in json formate")
 
 with open("patient.json","r") as file:
     data=json.load(file)
-    print("\n_______Patient Details________")
+    print("\n____Patient Details____")
     print(patient)
     print("Name: ", data["Name"])
     print("Age: ", data["Age"])
