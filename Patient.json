@@ -1,4 +1,20 @@
-{
-  "Name": "insu",
-  "Age": 90
-}
+[
+    {
+        "name": "Anu",
+        "age": 25,
+        "temperature": 98.6,
+        "heart_rate": 75
+    },
+    {
+        "name": "Ravi",
+        "age": 30,
+        "temperature": 99.1,
+        "heart_rate": 80
+    },
+    {
+        "name": "Priya",
+        "age": 22,
+        "temperature": 98.4,
+        "heart_rate": 72
+    }
+]

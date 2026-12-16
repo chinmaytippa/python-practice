@@ -19,3 +19,4 @@ with open("patient.json","r") as file:
     print(patient)
     print("Name: ", data["Name"])
     print("Age: ", data["Age"])
+file.close()
