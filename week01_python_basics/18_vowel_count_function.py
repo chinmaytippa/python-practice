@@ -11,7 +11,7 @@
 def vowel_count(letters):
     count=0
     for letter in letters.lower():
-        if letter in "a e i o u":
+        if letter in "aeiou":
             count+=1
     return count
 print(vowel_count("Education"))
