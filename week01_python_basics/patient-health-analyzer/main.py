@@ -1,4 +1,28 @@
-patients=[]
+import json
+from pathlib import Path
+FILE_PATH=Path(__file__).with_name("patients.json")
+def load_patients():
+    try:
+        with open(FILE_PATH, "r") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        print("Patient file not found. Starting with empty records.")
+        return []
+
+    except json.JSONDecodeError:
+        print("Patient file is invalid. Starting with empty records.")
+        return []
+
+
+patients = load_patients()
+def save_patients():
+    try:
+        with open(FILE_PATH,"w") as file:
+            json.dump(patients,file,indent=4)
+        print("patient records saved successfully")
+    except OSError:
+        print("Unable to save the patient records!")
 
 def bmi_calculator(weight,height):
     height_m=height/100
@@ -13,12 +37,36 @@ def get_category_bmi(bmi):
         return "overweight!"
     else:
         return "0besity"
+def get_valid_age():
+    while True:
+        try:
+            age=int(input("Enter your age: "))
+            if age<=0:
+                print("Agw must be grater than zero ")
+            else:
+                return age
+        except ValueError:
+            print("Please enter a valid age using numbers!")
+
+
+def get_valid_measurement(message):
+    while True:
+        try:
+            value = float(input(message))
+
+            if value <= 0:
+                print("Value must be greater than zero!")
+            else:
+                return value
+
+        except ValueError:
+            print("Please enter a valid number!")
 def add_patient():
     print("----Add patient records----")
     name=input("Enter patient Name: ")
-    age=int(input("Enter patient age: "))
-    weight=float(input("Enter patient weight: "))
-    height=float(input("Enter patient height in cm: "))
+    age=get_valid_age()
+    weight=get_valid_measurement("Enter patient weight in kg: ")
+    height=get_valid_measurement("Enter patient in cm: ")
     if age<0 or weight<0 or height<0:
         print("Age,Weight and Height must grater than zero")
         return
@@ -33,7 +81,7 @@ def add_patient():
         "BMI":bmi,
         "Category":category
 }
-    patients.append(patient)
+    save_patients
     print("\nPatient added successfully")
     print("BMI:", round(bmi, 2))
     print("Category:", category)
@@ -58,8 +106,6 @@ while True:
     print("2.view patient")
     print("3.exit")
     choice = input("Enter your choice: ").strip()
-
-    print("DEBUG: Your choice is:", choice)
     if choice=="1":
         add_patient()
 
